@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Fira Code', monospace;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 50%, #2d2d5a 100%);
+  color: #00ff41;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ff41, #00d4ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00d4ff, #b300ff);
+}
+
+/* Custom components */
+.cyber-card {
+  @apply bg-gradient-to-br from-dark-800/90 to-dark-900/90 backdrop-blur-md border border-cyber-400/30 rounded-lg shadow-lg;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cyber-card:hover {
+  @apply border-cyber-300/50;
+  box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+  transform: translateY(-2px);
+}
+
+.cyber-button {
+  @apply px-6 py-3 bg-gradient-to-r from-cyber-600 to-cyber-500 hover:from-cyber-500 hover:to-cyber-400 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+}
+
+.cyber-button:hover {
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.5);
+}
+
+.cyber-button:active {
+  transform: scale(0.98);
+}
+
+.cyber-button-danger {
+  @apply px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105;
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+}
+
+.cyber-button-success {
+  @apply px-6 py-3 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+.cyber-input {
+  @apply w-full px-4 py-3 bg-dark-800/70 border border-cyber-400/30 rounded-lg text-cyber-100 placeholder-cyber-400/60 focus:outline-none focus:border-cyber-400 focus:ring-2 focus:ring-cyber-400/20 transition-all duration-300;
+}
+
+.cyber-select {
+  @apply w-full px-4 py-3 bg-dark-800/70 border border-cyber-400/30 rounded-lg text-cyber-100 focus:outline-none focus:border-cyber-400 focus:ring-2 focus:ring-cyber-400/20 transition-all duration-300;
+}
+
+.cyber-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyber-500/20 text-cyber-300 border border-cyber-500/30;
+}
+
+.cyber-badge-success {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-300 border border-green-500/30;
+}
+
+.cyber-badge-warning {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30;
+}
+
+.cyber-badge-danger {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-300 border border-red-500/30;
+}
+
+.status-indicator {
+  @apply w-3 h-3 rounded-full;
+}
+
+.status-online {
+  @apply bg-green-400;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.status-offline {
+  @apply bg-red-400;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+}
+
+.status-warning {
+  @apply bg-yellow-400;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  animation: pulse 2s infinite;
+}
+
+/* Progress bar styles */
+.progress-bar {
+  @apply w-full bg-dark-700 rounded-full h-2 overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-gradient-to-r from-cyber-600 to-cyber-400 transition-all duration-500 ease-out;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+}
+
+/* Matrix background effect */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.03;
+}
+
+.matrix-char {
+  position: absolute;
+  color: #00ff41;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  animation: matrix 20s linear infinite;
+}
+
+/* Glow effects */
+.glow-text {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+}
+
+.glow-border {
+  box-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+}
+
+/* Custom animations */
+@keyframes matrix {
+  0% { 
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.scan-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.4), transparent);
+  animation: scanline 2s ease-in-out infinite;
+}
+
+/* Terminal styles */
+.terminal {
+  @apply bg-black/90 border border-green-500/30 rounded-lg p-4 font-mono text-sm;
+  min-height: 200px;
+  overflow-y: auto;
+}
+
+.terminal-line {
+  @apply text-green-400 mb-1;
+}
+
+.terminal-prompt {
+  @apply text-green-300;
+}
+
+.terminal-input {
+  @apply bg-transparent border-none outline-none text-green-400 w-full;
+}
